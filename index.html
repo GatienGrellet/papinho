@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papinho vs Andrea - Juillet 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { background: linear-gradient(180deg, #3b0a0a, #1a0000); }
+    .nav-btn { transition: all 0.2s; }
+    .nav-btn.active { background-color: #b91c1c; color: white; transform: scale(1.05); }
+    img { object-fit: cover; }
+  </style>
+</head>
+<body class="min-h-screen text-white py-8">
+  <div class="max-w-2xl mx-auto px-4">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-start mb-8">
+      <!-- Papinho -->
+      <div class="text-center">
+        <div class="relative w-28 h-28 mx-auto mb-3">
+          <img src="Papinho.jpg" alt="Papinho" class="w-28 h-28 rounded-2xl object-cover border-4 border-red-500">
+        </div>
+        <h2 class="text-2xl font-bold">Papinho</h2>
+        <div class="flex justify-center gap-1 mt-2">
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+        </div>
+        <div class="mt-4 space-y-2 text-sm">
+          <div class="flex items-center gap-2 justify-center text-orange-400"><i class="fas fa-fire"></i> <strong>Attaque de folie</strong></div>
+          <div class="flex items-center gap-2 justify-center text-red-400"><i class="fas fa-star"></i> <strong>Pressing de tous les instants</strong></div>
+        </div>
+      </div>
+
+      <div class="text-center pt-6">
+        <p class="text-xl font-semibold text-amber-400">Juillet 2026</p>
+        <h1 class="text-5xl font-black tracking-widest">Tard</h1>
+      </div>
+
+      <!-- Andrea -->
+      <div class="text-center">
+        <div class="relative w-28 h-28 mx-auto mb-3">
+          <img src="Andrea.png" alt="Andrea" class="w-28 h-28 rounded-2xl object-cover border-4 border-purple-500">
+        </div>
+        <h2 class="text-2xl font-bold">Andrea</h2>
+        <div class="flex justify-center gap-1 mt-2">
+          <div class="w-4 h-4 bg-purple-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+          <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+        </div>
+        <div class="mt-4 space-y-2 text-sm">
+          <div class="flex items-center gap-2 justify-center text-blue-400"><i class="fas fa-shield-alt"></i> <strong>Volume solide</strong></div>
+          <div class="flex items-center gap-2 justify-center text-gray-400"><i class="fas fa-question-circle"></i> <strong>Jeu incertain</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tension -->
+    <div class="bg-zinc-900 rounded-3xl p-6 mb-8">
+      <div class="flex justify-between text-sm mb-3">
+        <span class="font-bold">TENSION</span>
+        <span class="font-bold text-amber-400">100 €</span>
+      </div>
+      <div class="h-3 bg-zinc-800 rounded-full overflow-hidden">
+        <div class="h-full w-[30%] bg-gradient-to-r from-orange-500 to-red-500"></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex gap-3 mb-6 overflow-x-auto pb-2">
+      <button onclick="switchTab(0)" class="nav-btn active px-6 py-3 rounded-2xl font-semibold whitespace-nowrap">MyMatch</button>
+      <button onclick="switchTab(1)" class="nav-btn bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-2xl font-semibold whitespace-nowrap">1N2</button>
+      <button onclick="switchTab(2)" class="nav-btn bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-2xl font-semibold whitespace-nowrap">Durée</button>
+      <button onclick="switchTab(3)" class="nav-btn bg-zinc-800 hover:bg-zinc-700 px-6 py-3 rounded-2xl font-semibold whitespace-nowrap">Stat individuelles</button>
+    </div>
+
+    <!-- Contenu dynamique -->
+    <div id="content" class="min-h-[300px]">
+      <div id="tab0">
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="text-3xl font-black">Hot Take</h2>
+          <span class="bg-red-600 text-xs font-bold px-2 py-1 rounded">nb</span>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white/10 backdrop-blur-md border-2 border-green-500 rounded-3xl p-6 text-center cursor-pointer hover:scale-105 transition">
+            <p class="text-lg font-semibold">Sex</p>
+            <p class="text-6xl font-black text-green-400 mt-2">2.20</p>
+            <div class="h-2 bg-zinc-700 rounded-full mt-6 mb-2"><div class="h-full w-[70%] bg-green-500 rounded-full"></div></div>
+            <p class="text-green-400 font-bold">70%</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border-2 border-red-500 rounded-3xl p-6 text-center cursor-pointer hover:scale-105 transition">
+            <p class="text-lg font-semibold">No Sex</p>
+            <p class="text-6xl font-black text-red-400 mt-2">1.70</p>
+            <div class="h-2 bg-zinc-700 rounded-full mt-6 mb-2"><div class="h-full w-[30%] bg-red-500 rounded-full"></div></div>
+            <p class="text-red-400 font-bold">30%</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab2" class="hidden">
+        <h2 class="text-3xl font-black mb-6">Durée</h2>
+        <div class="space-y-4">
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-5 flex justify-between items-center hover:scale-105 transition cursor-pointer">
+            <div><p class="font-semibold text-lg">Moins de 5 minutes</p></div>
+            <div class="text-right"><p class="text-3xl font-black text-green-400">2.5</p></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-5 flex justify-between items-center hover:scale-105 transition cursor-pointer">
+            <div><p class="font-semibold text-lg">Entre 5 et 10 minutes</p></div>
+            <div class="text-right"><p class="text-3xl font-black text-green-400">2.1</p></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-3xl p-5 flex justify-between items-center hover:scale-105 transition cursor-pointer border border-yellow-400">
+            <div><p class="font-semibold text-lg">Plus de 10 minutes</p></div>
+            <div class="text-right">
+              <p class="line-through text-gray-400 text-xl">1.8</p>
+              <p class="text-3xl font-black text-yellow-400">2.5</p>
+              <span class="text-xs bg-yellow-400 text-black px-2 py-0.5 rounded font-bold">BOOSTÉ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab1" class="hidden text-center py-20 text-gray-400">
+        <p class="text-2xl">Section 1N2 bientôt disponible</p>
+      </div>
+      <div id="tab3" class="hidden text-center py-20 text-gray-400">
+        <p class="text-2xl">Statistiques individuelles bientôt disponibles</p>
+      </div>
+    </div>
+
+    <!-- Fumble Total -->
+    <div class="mt-10">
+      <button onclick="alert('Fumble total sélectionné !')" 
+              class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 py-6 rounded-3xl text-xl font-bold flex items-center justify-between px-8">
+        <span>Fumble total : ne tente rien</span>
+        <span class="text-3xl">4.5</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabIndex) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.nav-btn')[tabIndex].classList.add('active');
+      document.getElementById('tab0').classList.add('hidden');
+      document.getElementById('tab1').classList.add('hidden');
+      document.getElementById('tab2').classList.add('hidden');
+      document.getElementById('tab3').classList.add('hidden');
+      document.getElementById(`tab${tabIndex}`).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
